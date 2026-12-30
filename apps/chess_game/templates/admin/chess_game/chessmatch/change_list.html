@@ -1,0 +1,6 @@
+{% extends "admin/change_list.html" %}
+{% block extrahead %}
+{{ block.super }}
+{# список заявок сам обновляется каждые 5 секунд #}
+<meta http-equiv="refresh" content="5">
+{% endblock %}

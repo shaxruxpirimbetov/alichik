@@ -1,0 +1,18 @@
+django>=6.1,<6.2
+djangorestframework
+django-cors-headers
+python-decouple
+djangorestframework-simplejwt
+Pillow
+requests
+
+django-storages
+boto3
+
+dj_database_url
+psycopg[binary]
+
+chess>=1.11        # правила шахмат
+whitenoise         # статика админки на хостинге
+gunicorn; sys_platform != "win32"
+waitress; sys_platform == "win32"

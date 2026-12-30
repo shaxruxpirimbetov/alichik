@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой сайт</title>
+<style>
+:root{--bg:#0f1020;--card:#191a33;--line:#2c2e52;--text:#eef0ff;--muted:#9ea2c8;--accent:#8b7cff;--bad:#ff7b8a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 50% -150px,#2b2560,transparent),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:110px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+a{color:var(--accent)}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;background:var(--accent);color:#fff;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:16px 0;color:var(--muted)}
+header{text-align:center;padding:10px 0 26px}
+.avatar{width:148px;height:148px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);background:var(--card);display:inline-grid;place-items:center;font-size:56px}
+h1{margin:14px 0 4px;font-size:32px}
+.about{color:var(--muted);margin:0 auto;max-width:520px;white-space:pre-wrap}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:2;padding:10px 0;background:rgba(15,16,32,.88);backdrop-filter:blur(8px)}
+nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+section{padding-top:56px}
+h2{font-size:22px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-wrap:anywhere}
+.card h3{margin:0 0 8px}
+.pre{white-space:pre-wrap;margin:0 0 10px}
+.muted{color:var(--muted)}
+.comment{border-left:3px solid var(--accent);padding-left:10px;color:var(--muted)}
+.track{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:inherit;font-weight:400}
+.track.on{border-color:var(--accent)}
+.track img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}
+.track b{display:block}
+.track .icon{margin-left:auto;font-size:20px}
+#player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;z-index:3}
+#player div{max-width:860px;margin:0 auto}
+#nowPlaying{font-size:14px;margin-bottom:6px}
+audio{width:100%;display:block}
+.post{margin-bottom:14px}
+.post img{width:100%;max-height:520px;object-fit:contain;border-radius:12px;display:block;margin-top:10px}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(360px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin-bottom:10px}
+.error{color:var(--bad);white-space:pre-wrap;min-height:1.2em;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(520px,100%);aspect-ratio:1;border-radius:10px;overflow:hidden;margin:14px 0;container-type:inline-size}
+.sq{border:0;border-radius:0;padding:0;display:grid;place-items:center;font-size:9.5cqw;line-height:1;position:relative;min-width:0;min-height:0;font-family:"Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",serif;font-weight:400}
+.sq.light{background:#e9e4ff}.sq.dark{background:#7a6fc0}
+.sq.last{box-shadow:inset 0 0 0 100px rgba(255,214,70,.45)}
+.sq.sel{box-shadow:inset 0 0 0 4px #ffb300}
+.sq.check{background:#ff6b7d}
+.sq.can::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,120,60,.55)}
+.sq.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}
+.sq.b{color:#111}
+#promo button{font-size:40px;padding:6px 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span id="who"></span>
+    <button id="loginBtn" class="ghost">Войти / регистрация</button>
+    <button id="logoutBtn" class="ghost" hidden>Выйти</button>
+  </div>
+
+  <header>
+    <div id="avatar" class="avatar">🙂</div>
+    <h1 id="nick">…</h1>
+    <p id="about" class="about"></p>
+    <div id="links" class="links"></div>
+  </header>
+
+  <nav>
+    <a href="#games">Игры, в которые играю</a>
+    <a href="#music">Мой плейлист</a>
+    <a href="#posts">Мои посты</a>
+    <a href="#chess">В шахматы со мной</a>
+  </nav>
+
+  <section id="games"><h2>🎮 Игры, в которые играю</h2><div id="gameList" class="grid"></div></section>
+  <section id="music"><h2>🎧 Мой плейлист</h2><div id="trackList"></div></section>
+  <section id="posts"><h2>📝 Мои посты</h2><div id="postList"></div><button id="morePosts" class="ghost" hidden>Показать ещё</button></section>
+
+  <section id="chess">
+    <h2>♟️ В шахматы со мной</h2>
+    <div class="card">
+      <p id="chessText" class="pre"></p>
+      <div id="board" hidden></div>
+      <div class="row">
+        <button id="chessLogin" hidden>Войти, чтобы играть</button>
+        <button id="askBtn" hidden>Кинуть заявку на игру</button>
+        <button id="cancelBtn" class="ghost" hidden>Отменить заявку</button>
+        <button id="resignBtn" class="ghost" hidden>Сдаться</button>
+        <button id="closeBtn" class="ghost" hidden>Закрыть партию</button>
+      </div>
+      <p id="chessError" class="error"></p>
+    </div>
+  </section>
+</div>
+
+<div id="player" hidden><div><div id="nowPlaying"></div><audio id="audio" controls preload="none"></audio></div></div>
+
+<dialog id="authDialog">
+  <form id="authForm">
+    <h3 id="authTitle">Вход</h3>
+    <input id="username" placeholder="Юзернейм" autocomplete="username" maxlength="150" required>
+    <input id="password" type="password" placeholder="Пароль" autocomplete="current-password" required>
+    <p id="authError" class="error"></p>
+    <div class="row">
+      <button id="authSubmit" type="submit">Войти</button>
+      <button id="authClose" type="button" class="ghost">Закрыть</button>
+    </div>
+    <p><a href="#" id="authSwitch">Нет аккаунта? Зарегистрироваться</a></p>
+  </form>
+</dialog>
+
+<dialog id="promo">
+  <p>Во что превратить пешку?</p>
+  <div class="row"><button data-p="q">♛</button><button data-p="r">♜</button><button data-p="b">♝</button><button data-p="n">♞</button></div>
+</dialog>
+
+<script>
+// Если фронт лежит отдельно от бэка, впишите сюда адрес бэка, например "https://api.mysite.com"
+const API = "";
+const $ = id => document.getElementById(id);
+
+// Весь текст вставляется через textContent, чтобы никто не мог подсунуть на сайт чужой скрипт
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(Boolean));
+  return node;
+}
+const media = url => url && new URL(url, API || location.origin).href;
+const extLink = (url, text, cls) => /^https?:\/\//i.test(url)
+  ? el("a", {href: url, target: "_blank", rel: "noopener noreferrer", className: cls, textContent: text}) : null;
+
+/* ---------- запросы и токены ---------- */
+const tokens = {
+  get access() { return localStorage.getItem("access"); },
+  get refresh() { return localStorage.getItem("refresh"); },
+  save(data) { localStorage.setItem("access", data.access); if (data.refresh) localStorage.setItem("refresh", data.refresh); },
+  clear() { localStorage.removeItem("access"); localStorage.removeItem("refresh"); }
+};
+
+async function api(path, {method = "GET", body, auth = false} = {}, retry = true) {
+  const headers = {};
+  if (body) headers["Content-Type"] = "application/json";
+  if (auth && tokens.access) headers.Authorization = "Bearer " + tokens.access;
+  const res = await fetch(API + path, {method, headers, body: body && JSON.stringify(body)});
+  if (res.status === 401 && auth && retry && tokens.refresh) {
+    const r = await fetch(API + "/api/refresh/", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({refresh: tokens.refresh})});
+    if (r.ok) { tokens.save(await r.json()); return api(path, {method, body, auth}, false); }
+    if (r.status === 401) logout();
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(errorText(res.status, data)), {status: res.status});
+  return data;
+}
+function errorText(status, data) {
+  if (status === 429) return "Слишком много попыток. Подождите минуту.";
+  if (status === 401) return "Неверный юзернейм или пароль.";
+  const parts = Object.values(data || {}).flat().filter(x => typeof x === "string");
+  return parts.join("\n") || "Ошибка сервера (" + status + ")";
+}
+
+/* ---------- профиль, игры, музыка, посты ---------- */
+async function loadProfile() {
+  const p = await api("/api/profile/");
+  $("nick").textContent = p.nickname || "Ник пока не заполнен";
+  if (p.nickname) document.title = p.nickname;
+  $("about").textContent = p.about;
+  if (p.photo) $("avatar").replaceWith(el("img", {className: "avatar", src: media(p.photo), alt: p.nickname}));
+  $("links").replaceChildren(...p.links.map(l => extLink(l.url, l.title, "btn ghost")).filter(Boolean));
+}
+async function loadGames() {
+  const games = await api("/api/games/");
+  $("gameList").replaceChildren(...games.map(g => el("article", {className: "card"},
+    el("h3", {textContent: g.title}),
+    el("p", {className: "pre", textContent: g.description}),
+    g.comment && el("p", {className: "pre comment", textContent: g.comment}),
+    g.friend_link && extLink(g.friend_link, "Добавить в друзья", "btn"))));
+  if (!games.length) $("gameList").append(el("p", {className: "muted", textContent: "Пока пусто."}));
+}
+
+let tracks = [], current = -1;
+async function loadTracks() {
+  tracks = await api("/api/tracks/");
+  $("trackList").replaceChildren(...tracks.map((t, i) => el("button", {className: "track", type: "button", onclick: () => play(i)},
+    el("img", {src: media(t.cover), alt: "", loading: "lazy"}),
+    el("span", {}, el("b", {textContent: t.title}), el("span", {className: "muted", textContent: t.author})),
+    el("span", {className: "icon", textContent: "▶"}))));
+  if (!tracks.length) $("trackList").append(el("p", {className: "muted", textContent: "Пока пусто."}));
+}
+const audio = $("audio");
+function play(i) {
+  if (i === current) { audio.paused ? audio.play() : audio.pause(); return; }
+  current = i;
+  const t = tracks[i];
+  audio.src = media(t.audio);
+  audio.play().catch(() => {});
+  $("player").hidden = false;
+  $("nowPlaying").textContent = t.title + " — " + t.author;
+  if ("mediaSession" in navigator)
+    navigator.mediaSession.metadata = new MediaMetadata({title: t.title, artist: t.author, artwork: [{src: media(t.cover)}]});
+}
+function marks() {
+  document.querySelectorAll(".track").forEach((node, i) => {
+    node.classList.toggle("on", i === current);
+    node.querySelector(".icon").textContent = i === current && !audio.paused ? "⏸" : "▶";
+  });
+}
+audio.onplay = audio.onpause = marks;
+audio.onended = () => { const next = (current + 1) % tracks.length; current = -1; play(next); };
+
+let postPage = 1;
+async function loadPosts() {
+  const data = await api("/api/posts/?page=" + postPage);
+  $("postList").append(...data.results.map(p => el("article", {className: "card post"},
+    el("small", {className: "muted", textContent: new Date(p.created_at).toLocaleString("ru-RU", {dateStyle: "long", timeStyle: "short"})}),
+    el("p", {className: "pre", textContent: p.text}),
+    p.image && el("img", {src: media(p.image), alt: "", loading: "lazy"}))));
+  if (!data.count) $("postList").append(el("p", {className: "muted", textContent: "Пока пусто."}));
+  $("morePosts").hidden = !data.next;
+  postPage++;
+}
+$("morePosts").onclick = loadPosts;
+
+/* ---------- вход и регистрация ---------- */
+let me = null, registering = false;
+function setMode(reg) {
+  registering = reg;
+  $("authTitle").textContent = reg ? "Регистрация" : "Вход";
+  $("authSubmit").textContent = reg ? "Создать аккаунт" : "Войти";
+  $("authSwitch").textContent = reg ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
+  $("password").autocomplete = reg ? "new-password" : "current-password";
+  $("authError").textContent = "";
+}
+$("loginBtn").onclick = $("chessLogin").onclick = () => { setMode(false); $("authDialog").showModal(); };
+$("authClose").onclick = () => $("authDialog").close();
+$("authSwitch").onclick = e => { e.preventDefault(); setMode(!registering); };
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const body = {username: $("username").value.trim(), password: $("password").value};
+  $("authSubmit").disabled = true;
+  try {
+    if (registering) await api("/api/user/", {method: "POST", body});
+    tokens.save(await api("/api/token/", {method: "POST", body}));
+    $("authDialog").close();
+    $("authForm").reset();
+    await loadMe();
+  } catch (err) { $("authError").textContent = err.message; }
+  $("authSubmit").disabled = false;
+};
+function logout() { tokens.clear(); me = null; game = null; showUser(); renderChess(); }
+$("logoutBtn").onclick = logout;
+
+function showUser() {
+  $("who").textContent = me ? "@" + me.username : "";
+  $("loginBtn").hidden = !!me;
+  $("logoutBtn").hidden = !me;
+}
+const hashGame = () => (location.hash.match(/^#game=(\d+)$/) || [])[1];
+
+async function loadMe() {
+  if (tokens.access) {
+    try { me = await api("/api/user/me/", {auth: true}); } catch { me = null; }
+  }
+  showUser();
+  if (me && hashGame()) $("chess").scrollIntoView();
+  else if (!me && hashGame()) { setMode(false); $("authDialog").showModal(); }
+  await poll();
+}
+
+/* ---------- шахматы ---------- */
+const PIECES = {k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟"};
+let game = null, selected = null, busy = false, seq = 0;
+
+function setGame(data) {
+  const next = data && data.id ? data : null;
+  const started = next && next.status === "active" && (!game || game.status !== "active");
+  if (game && next && game.fen !== next.fen) selected = null;
+  game = next;
+  renderChess();
+  if (started) $("chess").scrollIntoView();   // партия открывается сама
+}
+
+async function poll() {
+  if (!me || busy) return;
+  busy = true;
+  const mine = seq;
+  try {
+    let id = game && game.id;
+    if (!id && hashGame()) id = hashGame();
+    let data;
+    try { data = await api("/api/chess/" + (id ? id + "/" : "current/"), {auth: true}); }
+    catch (err) { if (err.status !== 404) throw err; history.replaceState(null, "", location.pathname); data = null; }
+    if (mine === seq) setGame(data);
+  } catch (err) { /* нет связи: попробуем на следующем тике */ }
+  busy = false;
+}
+
+async function action(path, body) {
+  seq++;   // ответы опроса, отправленного раньше, больше не нужны
+  $("chessError").textContent = "";
+  try { setGame(await api("/api/chess/" + path, {method: "POST", body, auth: true})); }
+  catch (err) { $("chessError").textContent = err.message; }
+  seq++;
+}
+$("askBtn").onclick = () => action("request/");
+$("cancelBtn").onclick = () => action(game.id + "/cancel/");
+$("resignBtn").onclick = () => { if (confirm("Точно сдаться?")) action(game.id + "/resign/"); };
+$("closeBtn").onclick = () => { seq++; game = null; history.replaceState(null, "", location.pathname); renderChess(); poll(); };
+
+function parseFen(fen) {
+  const board = {};
+  fen.split(" ")[0].split("/").forEach((row, r) => {
+    let f = 0;
+    for (const c of row) {
+      if (/\d/.test(c)) f += +c;
+      else board["abcdefgh"[f++] + (8 - r)] = c;
+    }
+  });
+  return board;
+}
+
+function renderChess() {
+  const status = game && game.status;
+  const playing = status === "active" || status === "finished";
+  const owner = me && me.is_superuser;
+  $("chessLogin").hidden = !!me;
+  $("askBtn").hidden = !me || owner || (status === "pending" || status === "active");
+  $("cancelBtn").hidden = status !== "pending" || owner;
+  $("resignBtn").hidden = status !== "active";
+  $("closeBtn").hidden = !["finished", "declined", "cancelled"].includes(status);
+  $("board").hidden = !playing;
+
+  let text;
+  if (!me) text = "Зарегистрируйтесь или войдите, и можно кинуть мне заявку.";
+  else if (!game) text = owner ? "Здесь откроется партия, когда вы примете заявку в админке." : "Кинь заявку и не уходи с сайта: партия откроется сама, как только я приму.";
+  else if (status === "pending") text = "Заявка отправлена. Ждём… Не закрывай вкладку!";
+  else if (status === "declined") text = "Заявка отклонена.";
+  else if (status === "cancelled") text = "Заявка отменена.";
+  else {
+    const color = game.my_color === "white" ? "белыми" : "чёрными";
+    const turn = status === "finished" ? game.result : (game.turn === game.my_color ? "Ваш ход" : "Ход соперника") + (game.check ? " — шах!" : "");
+    text = "Соперник: " + game.opponent + ". Вы играете " + color + ".\n" + turn;
+  }
+  $("chessText").textContent = text;
+  if (!playing) return;
+
+  const pieces = parseFen(game.fen);
+  const files = [..."abcdefgh"], ranks = [8, 7, 6, 5, 4, 3, 2, 1];
+  if (game.my_color === "black") { files.reverse(); ranks.reverse(); }
+  const targets = game.legal_moves.filter(m => m.startsWith(selected)).map(m => m.slice(2, 4));
+  const squares = [];
+  for (const rank of ranks) for (const file of files) {
+    const name = file + rank, piece = pieces[name];
+    const cls = ["sq", (file.charCodeAt(0) + rank) % 2 ? "dark" : "light"];
+    if (piece) cls.push(piece === piece.toUpperCase() ? "w" : "b");
+    if (game.last_move && [game.last_move.slice(0, 2), game.last_move.slice(2, 4)].includes(name)) cls.push("last");
+    if (name === selected) cls.push("sel");
+    if (targets.includes(name)) cls.push("can");
+    if (game.check && piece === (game.turn === "white" ? "K" : "k")) cls.push("check");
+    squares.push(el("button", {type: "button", className: cls.join(" "), ariaLabel: name,
+      textContent: piece ? PIECES[piece.toLowerCase()] + "\uFE0E" : "", onclick: () => clickSquare(name)}));
+  }
+  $("board").replaceChildren(...squares);
+}
+
+async function clickSquare(name) {
+  const moves = game.legal_moves.filter(m => m.startsWith(selected) && m.slice(2, 4) === name);
+  if (selected && moves.length) {
+    let move = moves[0];
+    if (move.length === 5) move = move.slice(0, 4) + await askPromotion();
+    selected = null;
+    game.legal_moves = [];
+    action(game.id + "/move/", {move});
+  } else {
+    selected = game.legal_moves.some(m => m.startsWith(name)) ? name : null;
+    renderChess();
+  }
+}
+function askPromotion() {
+  return new Promise(resolve => {
+    const dialog = $("promo");
+    dialog.querySelectorAll("button").forEach(b => b.onclick = () => { dialog.close(); resolve(b.dataset.p); });
+    dialog.oncancel = e => e.preventDefault();
+    dialog.showModal();
+  });
+}
+
+// Таймер в отдельном потоке: в свёрнутой вкладке обычный setInterval засыпает,
+// и сервер решил бы, что вы ушли с сайта
+new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),2000)"], {type: "text/javascript"}))).onmessage = poll;
+window.addEventListener("hashchange", () => { if (hashGame()) { seq++; game = null; poll(); } });
+
+for (const load of [loadProfile, loadGames, loadTracks, loadPosts]) load().catch(console.error);
+renderChess();
+loadMe();
+</script>
+</body>
+</html>
