@@ -3,63 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мой сайт</title>
+<title>Мой сайт 🐈‍⬛</title>
 <style>
-:root{--bg:#0f1020;--card:#191a33;--line:#2c2e52;--text:#eef0ff;--muted:#9ea2c8;--accent:#8b7cff;--bad:#ff7b8a}
+:root{--bg:#060508;--card:#100e15;--line:#2a2534;--text:#f4f1fa;--muted:#9d95ad;--eye:#d8ff1f;--hot:#ff2e63;--accent:#d8ff1f;--head:Impact,"Arial Narrow Bold","Arial Black",sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 500px at 50% -150px,#2b2560,transparent),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:110px}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{position:relative;margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:120px;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 420px at 12% 8%,#3b0f2e99,transparent 70%),radial-gradient(700px 500px at 92% 60%,#24104a99,transparent 70%);animation:smoke 12s ease-in-out infinite alternate}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
-a{color:var(--accent)}
-button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;background:var(--accent);color:#fff;text-decoration:none;display:inline-block}
-button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+svg{display:block}
+button,.btn{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:4px 16px;padding:10px 20px;background:var(--eye);color:#0b0b05;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s,background .2s}
+button:hover,.btn:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 0 22px #d8ff1f88}
+button:active,.btn:active{transform:scale(.93)}
+button.ghost,.btn.ghost{background:#0b0910;border:2px solid var(--line);color:var(--text)}
+button.ghost:hover,.btn.ghost:hover{border-color:var(--hot);box-shadow:0 0 22px #ff2e6388}
 button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 [hidden]{display:none!important}
 .top{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:16px 0;color:var(--muted)}
-header{text-align:center;padding:10px 0 26px}
-.avatar{width:148px;height:148px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);background:var(--card);display:inline-grid;place-items:center;font-size:56px}
-h1{margin:14px 0 4px;font-size:32px}
+
+/* ---- шапка с котом ---- */
+header{text-align:center;padding:0 0 26px}
+#cat{width:min(340px,86vw);margin:0 auto -8px;cursor:pointer;overflow:visible;position:relative;animation:peek 1.1s cubic-bezier(.2,1.5,.4,1) both}
+#cat .fur{fill:#0d0b12;stroke:#3a3348;stroke-width:2}
+#cat .eye{filter:drop-shadow(0 0 7px var(--eye)) drop-shadow(0 0 18px var(--eye));transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#cat .ear-l,#cat .ear-r{transform-box:fill-box;transform-origin:bottom;animation:twitch 5s infinite}
+#cat .ear-r{animation-delay:2.3s}
+#cat:hover .iris{fill:var(--hot)}
+#cat:hover .eye{filter:drop-shadow(0 0 9px var(--hot)) drop-shadow(0 0 26px var(--hot))}
+#cat.angry{animation:shake .5s}
+#meow{position:absolute;left:50%;top:0;font:30px var(--head);color:var(--hot);pointer-events:none;opacity:0;white-space:nowrap}
+#meow.go{animation:meow .9s ease-out}
+.ledge{height:3px;background:linear-gradient(90deg,transparent,var(--hot),var(--eye),transparent);box-shadow:0 0 18px var(--hot);margin:0 auto 34px;max-width:620px}
+.ring{width:164px;height:164px;margin:0 auto;padding:5px;border-radius:50%;position:relative}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--eye),#0000 30%,var(--hot) 55%,#0000 80%,var(--eye));animation:spin 3s linear infinite;filter:drop-shadow(0 0 10px var(--hot))}
+.avatar{position:relative;width:154px;height:154px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);background:var(--card);display:grid;place-items:center;font-size:62px}
+h1{font:clamp(38px,10vw,68px)/1.1 var(--head);letter-spacing:2px;text-transform:uppercase;margin:18px 0 6px;overflow-wrap:anywhere;text-shadow:3px 0 var(--hot),-3px 0 #38e8ff;animation:glitch 3.5s infinite}
 .about{color:var(--muted);margin:0 auto;max-width:520px;white-space:pre-wrap}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:2;padding:10px 0;background:rgba(15,16,32,.88);backdrop-filter:blur(8px)}
-nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
-section{padding-top:56px}
-h2{font-size:22px;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-wrap:anywhere}
-.card h3{margin:0 0 8px}
-.pre{white-space:pre-wrap;margin:0 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+
+.tape{margin:8px -30px 0;transform:rotate(-2deg);background:var(--eye);color:#0b0b05;font:18px var(--head);letter-spacing:3px;overflow:hidden;white-space:nowrap;padding:5px 0;box-shadow:0 0 30px #d8ff1f55}
+.tape span{display:inline-block;animation:run 18s linear infinite}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:4;padding:14px 0;background:#060508e8;backdrop-filter:blur(8px)}
+nav a{color:var(--text);text-decoration:none;border:2px solid var(--line);border-radius:4px 14px;padding:6px 14px;font-size:14px;font-weight:700;transition:.2s}
+nav a:hover{background:var(--hot);border-color:var(--hot);transform:skew(-10deg) scale(1.06)}
+
+/* ---- разделы и когти ---- */
+section{padding-top:64px;position:relative}
+@media (max-width:600px){section{scroll-margin-top:56px}}
+h2{font:clamp(26px,6vw,36px) var(--head);letter-spacing:1.5px;text-transform:uppercase;margin:0 0 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .paw{width:38px;height:38px;fill:var(--eye);filter:drop-shadow(0 0 8px var(--eye));animation:tap 1.8s ease-in-out infinite}
+h2 .claws{width:90px;height:44px;margin-left:auto;fill:none;stroke:var(--hot);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--hot))}
+h2 .claws path{stroke-dasharray:90;stroke-dashoffset:90}
+section.seen h2 .claws path{animation:draw .35s ease-out forwards}
+section.seen h2 .claws path:nth-child(2){animation-delay:.1s}
+section.seen h2 .claws path:nth-child(3){animation-delay:.2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,#16131d,#0b0a0f);border:2px solid var(--line);border-radius:6px 26px;padding:20px;overflow-wrap:anywhere;position:relative;animation:pop .5s ease-out both;transition:.25s}
+.card::after{content:"";position:absolute;top:8px;right:14px;width:70px;height:62px;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 13px,var(--hot) 13px 16px,transparent 16px 20px);clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);opacity:0;transform:translate(14px,-14px);transition:.25s}
+.grid .card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--hot);box-shadow:0 14px 34px #ff2e6340}
+.grid .card:hover::after{opacity:.9;transform:none}
+.card h3{margin:0 0 8px;font:24px var(--head);letter-spacing:1px;color:var(--eye)}
+.pre{white-space:pre-wrap;margin:0 0 12px}
 .muted{color:var(--muted)}
-.comment{border-left:3px solid var(--accent);padding-left:10px;color:var(--muted)}
-.track{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:inherit;font-weight:400}
-.track.on{border-color:var(--accent)}
-.track img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}
+.comment{border-left:3px solid var(--hot);padding-left:10px;color:var(--muted)}
+.track{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:4px 20px;padding:10px 16px;margin-bottom:12px;width:100%;text-align:left;color:var(--text);font-weight:400}
+.track:hover{transform:translateX(10px);border-color:var(--eye);box-shadow:-10px 0 24px #d8ff1f44}
+.track.on{border-color:var(--eye);box-shadow:0 0 24px #d8ff1f55}
+.track img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
+.track.playing img{animation:spin 3s linear infinite}
 .track b{display:block}
-.track .icon{margin-left:auto;font-size:20px}
-#player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;z-index:3}
+.track .eq{margin-left:auto;display:flex;align-items:flex-end;gap:3px;height:24px}
+.track .eq i{width:4px;height:5px;background:var(--hot)}
+.track.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.25s!important}.eq i:nth-child(3){animation-delay:.45s!important}.eq i:nth-child(4){animation-delay:.1s!important}
+.track .icon{font-size:20px;color:var(--eye);width:24px;text-align:center}
+#player{position:fixed;left:0;right:0;bottom:0;background:#0d0b12;border-top:2px solid var(--eye);box-shadow:0 -6px 26px #d8ff1f33;padding:10px 16px;z-index:5;animation:up .4s ease-out}
 #player div{max-width:860px;margin:0 auto}
-#nowPlaying{font-size:14px;margin-bottom:6px}
-audio{width:100%;display:block}
-.post{margin-bottom:14px}
-.post img{width:100%;max-height:520px;object-fit:contain;border-radius:12px;display:block;margin-top:10px}
-dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(360px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.65)}
-input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin-bottom:10px}
-.error{color:var(--bad);white-space:pre-wrap;min-height:1.2em;margin:6px 0}
+#nowPlaying{font-size:14px;margin-bottom:6px;font-weight:700;color:var(--eye)}
+audio{width:100%;display:block;color-scheme:dark}
+.post{margin-bottom:18px}
+.post img{width:100%;max-height:520px;object-fit:contain;border-radius:4px 18px;display:block;margin-top:10px}
+
+/* ---- окна, формы, доска ---- */
+dialog{background:var(--card);color:var(--text);border:2px solid var(--eye);border-radius:8px 30px;padding:26px;width:min(360px,92vw);box-shadow:0 0 50px #d8ff1f44;overflow:visible}
+dialog[open]{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+dialog::backdrop{background:#000d}
+dialog h3{font:28px var(--head);letter-spacing:1px;margin-top:0;text-transform:uppercase}
+input{width:100%;font:inherit;padding:11px 12px;border-radius:4px 12px;border:2px solid var(--line);background:var(--bg);color:var(--text);margin-bottom:10px}
+input:focus{outline:0;border-color:var(--eye);box-shadow:0 0 16px #d8ff1f66}
+#authSwitch{color:var(--eye)}
+.error{color:var(--hot);white-space:pre-wrap;min-height:1.2em;margin:6px 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(520px,100%);aspect-ratio:1;border-radius:10px;overflow:hidden;margin:14px 0;container-type:inline-size}
-.sq{border:0;border-radius:0;padding:0;display:grid;place-items:center;font-size:9.5cqw;line-height:1;position:relative;min-width:0;min-height:0;font-family:"Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",serif;font-weight:400}
-.sq.light{background:#e9e4ff}.sq.dark{background:#7a6fc0}
-.sq.last{box-shadow:inset 0 0 0 100px rgba(255,214,70,.45)}
-.sq.sel{box-shadow:inset 0 0 0 4px #ffb300}
-.sq.check{background:#ff6b7d}
-.sq.can::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,120,60,.55)}
+#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(520px,100%);aspect-ratio:1;border:3px solid var(--eye);border-radius:8px;overflow:hidden;margin:14px 0;container-type:inline-size;box-shadow:0 0 34px #d8ff1f55}
+.sq{border:0;border-radius:0;padding:0;display:grid;place-items:center;font-size:9.5cqw;line-height:1;position:relative;min-width:0;min-height:0;font-family:"Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",serif;font-weight:400;transition:filter .15s}
+.sq:hover,.sq:active{transform:none;box-shadow:none;filter:brightness(1.18)}
+.sq.light{background:#d9cfe6}.sq.dark{background:#6d5490}
+.sq.last,.sq.last:hover{box-shadow:inset 0 0 0 100px #d8ff1f66}
+.sq.sel,.sq.sel:hover{box-shadow:inset 0 0 0 4px var(--hot);animation:shake .4s}
+.sq.check{background:var(--hot);animation:alarm .6s infinite alternate}
+.sq.can::after{content:"";position:absolute;width:42%;height:42%;background:var(--hot);opacity:.75;-webkit-mask:var(--pawmask) center/contain no-repeat;mask:var(--pawmask) center/contain no-repeat;animation:throb .8s ease-in-out infinite alternate}
 .sq.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px #000}
-.sq.b{color:#111}
+.sq.b{color:#07060a}
 #promo button{font-size:40px;padding:6px 16px}
+
+/* ---- декор ---- */
+.print{position:fixed;width:26px;height:26px;fill:var(--eye);pointer-events:none;z-index:8;animation:print 1.1s ease-out forwards}
+.lurk{position:absolute;z-index:-1;display:flex;gap:12px;pointer-events:none;animation:lurk 7s infinite;opacity:0}
+.lurk i{width:14px;height:9px;border-radius:50%;background:var(--eye);box-shadow:0 0 12px 3px #d8ff1f88;position:relative}
+.lurk i::after{content:"";position:absolute;left:6px;top:0;width:2px;height:9px;background:#000;border-radius:2px}
+#tail{position:fixed;right:-6px;top:0;width:90px;height:230px;z-index:3;pointer-events:none;transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite alternate}
+#slash{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 8px var(--hot))}
+#slash path{stroke-dasharray:160;stroke-dashoffset:160;vector-effect:non-scaling-stroke;stroke-width:7}
+#slash.go{animation:flash .9s ease-out}
+#slash.go path{animation:draw160 .3s ease-out forwards}
+#slash.go path:nth-child(2){animation-delay:.08s}#slash.go path:nth-child(3){animation-delay:.16s}
+footer{text-align:center;color:var(--muted);padding:70px 0 10px;font:18px var(--head);letter-spacing:4px}
+
+@keyframes smoke{to{transform:scale(1.25) translate(3%,-3%)}}
+@keyframes peek{from{transform:translateY(90px) scale(.7);opacity:0}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+@keyframes twitch{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-12deg)}93%{transform:rotate(7deg)}}
+@keyframes shake{20%,60%{transform:translateX(-5px) rotate(-3deg)}40%,80%{transform:translateX(5px) rotate(3deg)}}
+@keyframes meow{0%{opacity:0;transform:translate(-50%,30px) scale(.3)}30%{opacity:1;transform:translate(-50%,-10px) scale(1.3) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-50px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glitch{0%,90%,100%{transform:none}92%{transform:translate(-4px,1px) skew(12deg)}94%{transform:translate(5px,-1px) skew(-14deg)}96%{transform:translate(-2px,0)}}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes tap{50%{transform:translateY(-7px) rotate(-18deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes draw160{to{stroke-dashoffset:0}}
+@keyframes flash{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.8) rotate(3deg)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes eq{to{height:24px}}
+@keyframes alarm{to{filter:brightness(1.5)}}
+@keyframes throb{to{transform:scale(1.3)}}
+@keyframes print{0%{opacity:.8}100%{opacity:0;scale:.6}}
+@keyframes lurk{0%,100%{opacity:0;transform:scaleY(0)}15%,55%{opacity:1;transform:scaleY(1)}58%{transform:scaleY(.1)}61%{transform:scaleY(1)}75%{opacity:0}}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(14deg)}}
+@media (max-width:1060px){#tail{opacity:.55;width:52px;height:135px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}section h2 .claws path{stroke-dashoffset:0}.lurk,#slash{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 64 64"><ellipse cx="11" cy="27" rx="7" ry="10"/><ellipse cx="24" cy="14" rx="7" ry="10"/><ellipse cx="42" cy="14" rx="7" ry="10"/><ellipse cx="54" cy="27" rx="7" ry="10"/><path d="M32 29c11 0 21 14 18 23-3 8-11 3-18 3s-15 5-18-3c-3-9 7-23 18-23z"/></symbol>
+</svg>
+<svg id="slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 2Q40 50 8 92"/><path d="M72 4Q62 52 30 96"/><path d="M94 8Q84 56 52 98"/></svg>
+<svg id="tail" viewBox="0 0 90 230" aria-hidden="true"><path d="M55 -10C55 60 20 90 28 145s52 58 46 24" fill="none" stroke="#3a3348" stroke-width="25" stroke-linecap="round"/><path d="M55 -10C55 60 20 90 28 145s52 58 46 24" fill="none" stroke="#0d0b12" stroke-width="21" stroke-linecap="round"/></svg>
 <div class="wrap">
   <div class="top">
     <span id="who"></span>
@@ -68,12 +159,30 @@ input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px so
   </div>
 
   <header>
-    <div id="avatar" class="avatar">🙂</div>
+    <div style="position:relative">
+      <span id="meow" aria-hidden="true"></span>
+      <svg id="cat" viewBox="0 0 340 190" role="img" aria-label="Чёрный кот с горящими глазами">
+        <path class="fur ear-l" d="M80 92 66 8l74 45z"/><path class="fur ear-r" d="M260 92 274 8l-74 45z"/>
+        <path fill="#ff2e63" opacity=".55" d="M84 66 77 27l34 22zM256 66l7-39-34 22z"/>
+        <path class="fur" d="M170 38c70 0 112 40 112 92 0 34-24 56-56 58H114c-32-2-56-24-56-58 0-52 42-92 112-92z"/>
+        <g class="eye"><path d="M93 116q29-34 58 2-30 24-58-2z" fill="#d8ff1f"/><ellipse class="iris pupil" cx="122" cy="115" rx="5" ry="15" fill="#06050a"/></g>
+        <g class="eye"><path d="M247 116q-29-34-58 2 30 24 58-2z" fill="#d8ff1f"/><ellipse class="iris pupil" cx="218" cy="115" rx="5" ry="15" fill="#06050a"/></g>
+        <path d="M160 140h20l-10 11z" fill="#ff2e63"/>
+        <path d="M170 150q-4 14-20 11m20-11q4 14 20 11" fill="none" stroke="#6b6280" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M152 163l6 14 5-13zm36 0-6 14-5-13z" fill="#fff"/>
+        <path d="M108 142 12 128m96 27-98 8m100 4-82 30M232 142l96-14m-96 27 98 8m-100 4 82 30" stroke="#b8b0ca" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="fur"><rect x="62" y="166" width="62" height="34" rx="17"/><rect x="216" y="166" width="62" height="34" rx="17"/></g>
+        <path d="M82 190v9m11-9v10m11-10v9M236 190v9m11-9v10m11-10v9" stroke="#e9e4f5" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ledge"></div>
+    <div class="ring"><div id="avatar" class="avatar">🐈‍⬛</div></div>
     <h1 id="nick">…</h1>
     <p id="about" class="about"></p>
     <div id="links" class="links"></div>
   </header>
 
+  <div class="tape" aria-hidden="true"><span>ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ ПОЖАР ✦ </span></div>
   <nav>
     <a href="#games">Игры, в которые играю</a>
     <a href="#music">Мой плейлист</a>
@@ -81,12 +190,12 @@ input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px so
     <a href="#chess">В шахматы со мной</a>
   </nav>
 
-  <section id="games"><h2>🎮 Игры, в которые играю</h2><div id="gameList" class="grid"></div></section>
-  <section id="music"><h2>🎧 Мой плейлист</h2><div id="trackList"></div></section>
-  <section id="posts"><h2>📝 Мои посты</h2><div id="postList"></div><button id="morePosts" class="ghost" hidden>Показать ещё</button></section>
+  <section id="games"><h2><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#paw"/></svg>Игры, в которые играю<svg class="claws" viewBox="0 0 90 44" aria-hidden="true"><path d="M30 3Q24 22 6 41"/><path d="M56 3Q50 22 32 41"/><path d="M82 3Q76 22 58 41"/></svg></h2><div id="gameList" class="grid"></div></section>
+  <section id="music"><h2><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#paw"/></svg>Мой плейлист<svg class="claws" viewBox="0 0 90 44" aria-hidden="true"><path d="M30 3Q24 22 6 41"/><path d="M56 3Q50 22 32 41"/><path d="M82 3Q76 22 58 41"/></svg></h2><div id="trackList"></div></section>
+  <section id="posts"><h2><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#paw"/></svg>Мои посты<svg class="claws" viewBox="0 0 90 44" aria-hidden="true"><path d="M30 3Q24 22 6 41"/><path d="M56 3Q50 22 32 41"/><path d="M82 3Q76 22 58 41"/></svg></h2><div id="postList"></div><button id="morePosts" class="ghost" hidden>Показать ещё</button></section>
 
   <section id="chess">
-    <h2>♟️ В шахматы со мной</h2>
+    <h2><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#paw"/></svg>В шахматы со мной<svg class="claws" viewBox="0 0 90 44" aria-hidden="true"><path d="M30 3Q24 22 6 41"/><path d="M56 3Q50 22 32 41"/><path d="M82 3Q76 22 58 41"/></svg></h2>
     <div class="card">
       <p id="chessText" class="pre"></p>
       <div id="board" hidden></div>
@@ -100,6 +209,7 @@ input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px so
       <p id="chessError" class="error"></p>
     </div>
   </section>
+  <footer>🐾 МУРР. ТЫ ДОШЁЛ ДО КОНЦА 🐾</footer>
 </div>
 
 <div id="player" hidden><div><div id="nowPlaying"></div><audio id="audio" controls preload="none"></audio></div></div>
@@ -192,6 +302,7 @@ async function loadTracks() {
   $("trackList").replaceChildren(...tracks.map((t, i) => el("button", {className: "track", type: "button", onclick: () => play(i)},
     el("img", {src: media(t.cover), alt: "", loading: "lazy"}),
     el("span", {}, el("b", {textContent: t.title}), el("span", {className: "muted", textContent: t.author})),
+    el("span", {className: "eq", ariaHidden: "true"}, el("i"), el("i"), el("i"), el("i")),
     el("span", {className: "icon", textContent: "▶"}))));
   if (!tracks.length) $("trackList").append(el("p", {className: "muted", textContent: "Пока пусто."}));
 }
@@ -210,6 +321,7 @@ function play(i) {
 function marks() {
   document.querySelectorAll(".track").forEach((node, i) => {
     node.classList.toggle("on", i === current);
+    node.classList.toggle("playing", i === current && !audio.paused);
     node.querySelector(".icon").textContent = i === current && !audio.paused ? "⏸" : "▶";
   });
 }
@@ -285,7 +397,7 @@ function setGame(data) {
   if (game && next && game.fen !== next.fen) selected = null;
   game = next;
   renderChess();
-  if (started) $("chess").scrollIntoView();   // партия открывается сама
+  if (started) { $("chess").scrollIntoView(); slash(); }   // партия открывается сама
 }
 
 async function poll() {
@@ -401,6 +513,76 @@ window.addEventListener("hashchange", () => { if (hashGame()) { seq++; game = nu
 for (const load of [loadProfile, loadGames, loadTracks, loadPosts]) load().catch(console.error);
 renderChess();
 loadMe();
+
+/* ---------- кошачьи эффекты ---------- */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// маска-лапка для подсказок ходов на доске
+document.documentElement.style.setProperty("--pawmask", `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + $("paw").innerHTML + '</svg>')}")`);
+
+function slash() {
+  const node = $("slash");
+  node.classList.remove("go");
+  node.getBoundingClientRect();   // перезапуск анимации
+  node.classList.add("go");
+}
+
+// зрачки следят за курсором
+addEventListener("pointermove", e => {
+  const box = $("cat").getBoundingClientRect();
+  const x = Math.max(-11, Math.min(11, (e.clientX - box.left - box.width / 2) / 30));
+  const y = Math.max(-5, Math.min(5, (e.clientY - box.top - box.height / 2) / 40));
+  document.querySelectorAll(".pupil").forEach(p => p.style.transform = `translate(${x}px,${y}px)`);
+});
+
+// следы лапок за мышкой и при клике
+let lastPrint = {x: 0, y: 0}, side = 1;
+function paw(x, y, angle) {
+  if (calm) return;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg"), use = document.createElementNS(ns, "use");
+  svg.setAttribute("class", "print");
+  svg.setAttribute("viewBox", "0 0 64 64");
+  use.setAttribute("href", "#paw");
+  svg.append(use);
+  Object.assign(svg.style, {left: x - 13 + "px", top: y - 13 + "px", transform: `rotate(${angle}deg)`});
+  document.body.append(svg);
+  setTimeout(() => svg.remove(), 1100);
+}
+addEventListener("pointermove", e => {
+  const dx = e.clientX - lastPrint.x, dy = e.clientY - lastPrint.y;
+  if (Math.hypot(dx, dy) < 70) return;
+  side = -side;
+  paw(e.clientX + side * 9, e.clientY + 18, Math.atan2(dy, dx) * 180 / Math.PI + 90);
+  lastPrint = {x: e.clientX, y: e.clientY};
+});
+addEventListener("pointerdown", e => paw(e.clientX, e.clientY, Math.random() * 60 - 30));
+
+// тыкнули кота: он злится и царапает экран
+const sounds = ["МЯУ!", "ШШШ!", "НЕ ТРОГАЙ!", "МУРР…"];
+let pokes = 0;
+$("cat").onclick = () => {
+  $("meow").textContent = sounds[pokes++ % sounds.length];
+  for (const node of [$("meow"), $("cat")]) {
+    const name = node.id === "cat" ? "angry" : "go";
+    node.classList.remove(name);
+    node.getBoundingClientRect();
+    node.classList.add(name);
+  }
+  slash();
+};
+
+// когти у заголовков появляются, когда до раздела долистали
+const watcher = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)), {rootMargin: "0px 0px -80px"});
+document.querySelectorAll("section").forEach(x => watcher.observe(x));
+
+// глаза, которые смотрят из темноты
+for (let i = 0; i < 7; i++) {
+  const eyes = el("div", {className: "lurk"}, el("i"), el("i"));
+  Object.assign(eyes.style, {left: (i % 2 ? 2 + Math.random() * 8 : 84 + Math.random() * 9) + "%", top: 90 + i * 330 + "px", animationDelay: i * 1.3 + "s"});
+  document.body.append(eyes);
+}
+if (!calm) setTimeout(slash, 500);
 </script>
 </body>
 </html>
